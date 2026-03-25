@@ -9,10 +9,12 @@ const initialFields = {
   message: '',
 }
 
-export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon }) {
+export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon, submissionEmail }) {
   const [fields, setFields] = useState(initialFields)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [isSending, setIsSending] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const validators = useMemo(
     () => ({
@@ -32,14 +34,16 @@ export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon }) 
     const { name, value } = event.target
     setFields((current) => ({ ...current, [name]: value }))
     setSubmitted(false)
+    setSubmitError('')
 
     if (errors[name]) {
       setErrors((current) => ({ ...current, [name]: validators[name](value) }))
     }
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    const form = event.currentTarget
 
     const nextErrors = Object.fromEntries(
       Object.entries(fields).map(([key, value]) => [key, validators[key](value)]),
@@ -53,8 +57,40 @@ export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon }) 
       return
     }
 
-    setSubmitted(true)
-    setFields(initialFields)
+    setIsSending(true)
+    setSubmitError('')
+
+    try {
+      const formData = new FormData(form)
+      formData.append('_subject', 'Nueva solicitud de pedido - Crumble')
+      formData.append('_template', 'table')
+      formData.append('_replyto', fields.email.trim())
+
+      const response = await fetch(`https://formsubmit.co/ajax/${submissionEmail}`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      })
+
+      const data = await response.json().catch(() => null)
+
+      if (!response.ok || data?.success === false) {
+        throw new Error(data?.message || 'No se pudo enviar la solicitud.')
+      }
+
+      setSubmitted(true)
+      setErrors({})
+      setFields(initialFields)
+    } catch (error) {
+      setSubmitted(false)
+      setSubmitError(
+        'No pudimos enviar tu solicitud por correo en este momento. Si es la primera vez, revisa crumble.cn@gmail.com para confirmar la activación del formulario o escríbenos por WhatsApp.',
+      )
+    } finally {
+      setIsSending(false)
+    }
   }
 
   return (
@@ -152,8 +188,12 @@ export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon }) 
         </label>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <button type="submit" className="primary-button">
-            Enviar solicitud
+          <button
+            type="submit"
+            disabled={isSending}
+            className={`primary-button ${isSending ? 'cursor-wait opacity-80 hover:translate-y-0 hover:bg-truffle' : ''}`}
+          >
+            {isSending ? 'Enviando...' : 'Enviar solicitud'}
             <Check size={16} />
           </button>
 
@@ -168,9 +208,15 @@ export default function ContactForm({ orderTypes, whatsappHref, whatsappIcon }) 
         </div>
       </form>
 
+      {submitError ? (
+        <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {submitError}
+        </div>
+      ) : null}
+
       {submitted ? (
         <div className="mt-5 rounded-2xl border border-olive/20 bg-olive/10 px-4 py-3 text-sm text-truffle">
-          Gracias por escribirnos. Tu solicitud quedó lista para seguimiento y pronto te contactaremos.
+          Gracias por escribirnos. Tu solicitud fue enviada al correo de Crumble y pronto te contactaremos.
         </div>
       ) : (
         <p className="mt-5 text-sm leading-6 text-mocha">

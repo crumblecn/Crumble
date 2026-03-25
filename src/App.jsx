@@ -53,6 +53,8 @@ const customOrderHighlights = [
 
 const instagramHref =
   'https://www.instagram.com/crumble.cn?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=='
+const contactEmail = 'crumble.cn@gmail.com'
+const mailtoHref = `mailto:${contactEmail}`
 const whatsappPhone = '573194398416'
 const whatsappMessage = 'Hola, me interesa comprar productos de Crumble.'
 const whatsappHref = `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(whatsappMessage)}`
@@ -259,8 +261,8 @@ export default function App() {
                     {
                       icon: Mail,
                       title: 'Correo',
-                      content: 'hola@crumblebogota.com',
-                      href: 'mailto:hola@crumblebogota.com',
+                      content: contactEmail,
+                      href: mailtoHref,
                     },
                     {
                       icon: Phone,
@@ -344,6 +346,7 @@ export default function App() {
                   orderTypes={orderTypes}
                   whatsappHref={whatsappHref}
                   whatsappIcon={whatsappIcon}
+                  submissionEmail={contactEmail}
                 />
               </motion.div>
             </div>
@@ -391,7 +394,7 @@ export default function App() {
                   light
                 />
                 <a
-                  href="mailto:hola@crumblebogota.com"
+                  href={mailtoHref}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.08] text-cream hover:bg-white/[0.14]"
                   aria-label="Correo de Crumble"
                 >
