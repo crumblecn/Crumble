@@ -93,9 +93,6 @@ export default function Hero({ showcaseImages }) {
                     alt={showcaseImages[0].alt}
                     className="relative z-10 h-80 w-full object-contain product-shadow sm:h-[24rem]"
                   />
-                  <span className="absolute left-4 top-2 rounded-full bg-white/75 px-3 py-1 text-xs font-semibold text-mocha shadow-card">
-                    {showcaseImages[0].title}
-                  </span>
                 </div>
               ) : null}
 
@@ -107,9 +104,6 @@ export default function Hero({ showcaseImages }) {
                       alt={item.alt}
                       className="relative z-10 h-48 w-full object-contain product-shadow"
                     />
-                    <span className="absolute left-4 top-2 rounded-full bg-white/75 px-3 py-1 text-xs font-semibold text-mocha shadow-card">
-                      {item.title}
-                    </span>
                   </div>
                 ))}
               </div>

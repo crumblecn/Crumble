@@ -41,7 +41,7 @@ export const featuredProducts = [
     name: 'Torta de Banano con Chocolate',
     description:
       'Húmeda, especiada y con notas profundas de cacao. Una receta reconfortante que sabe a horno recién abierto y sobremesa larga.',
-    price: '$68.000 COP',
+    price: '50,000 COP',
     accent: 'Galería completa del producto',
     images: bananaChocolateImages,
   },
@@ -49,7 +49,7 @@ export const featuredProducts = [
     name: 'Torta de Naranja con semillas de amapola',
     description:
       'Ligera, fragante y delicadamente cítrica. El equilibrio ideal entre frescura, suavidad y un acabado elegante.',
-    price: '$72.000 COP',
+    price: '45,000 COP',
     accent: 'Galería completa del producto',
     images: orangePoppyImages,
   },
@@ -57,7 +57,7 @@ export const featuredProducts = [
     name: 'Brownies de Milo',
     description:
       'Intensos, húmedos por dentro y con una cubierta sutilmente craquelada. Un antojo premium con alma muy bogotana.',
-    price: '$34.000 COP',
+    price: '24 unidades – 40,000 COP',
     accent: 'Imagen disponible del producto',
     images: browniesImages,
   },
