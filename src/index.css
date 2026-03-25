@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-cream font-sans text-truffle antialiased;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(230, 203, 193, 0.28), transparent 24%),
+      radial-gradient(circle at 90% 18%, rgba(213, 191, 167, 0.22), transparent 20%),
+      linear-gradient(180deg, #fbf7f0 0%, #f7f1e8 42%, #f4ecdf 100%);
+  }
+
+  * {
+    @apply border-cinnamon/10;
+  }
+
+  a,
+  button {
+    @apply transition-all duration-300;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  ::selection {
+    @apply bg-cinnamon/25 text-truffle;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-card {
+    @apply rounded-[2rem] border border-white/60 bg-white/70 shadow-card backdrop-blur;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-cinnamon/[0.15] bg-white/75 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-mocha;
+  }
+
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-truffle px-6 py-3 text-sm font-semibold text-cream shadow-card hover:-translate-y-0.5 hover:bg-cacao focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cinnamon/40;
+  }
+
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-truffle/[0.15] bg-white/80 px-6 py-3 text-sm font-semibold text-truffle hover:-translate-y-0.5 hover:border-cinnamon/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cinnamon/30;
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-cinnamon/[0.15] bg-vanilla px-4 py-3 text-sm text-truffle placeholder:text-mocha/50 focus:border-cinnamon/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cinnamon/20;
+  }
+
+  .image-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .image-stage::after {
+    content: '';
+    position: absolute;
+    bottom: 0.9rem;
+    left: 50%;
+    width: 10rem;
+    height: 1rem;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: rgba(63, 42, 35, 0.12);
+    filter: blur(20px);
+  }
+}
+
+.product-shadow {
+  filter: drop-shadow(0 24px 30px rgba(79, 52, 39, 0.22));
+}
+
+.logo-shadow {
+  filter: drop-shadow(0 18px 26px rgba(79, 52, 39, 0.08));
+}
